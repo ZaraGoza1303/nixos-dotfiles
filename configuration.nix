@@ -22,6 +22,7 @@
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
+  networking.firewall.allowedTCPPorts = [80 443];
 
   # Set your time zone.
   time.timeZone = "Asia/Jakarta";
@@ -45,7 +46,7 @@
 
   # Enable Apache
   services.httpd = {
-    enable = false;
+    enable = true;
     adminAddr = "admin@localhost";
     enablePHP = true;
     virtualHosts = {
@@ -54,7 +55,7 @@
       };
     };
 
-    extraConfig = '' 
+    extraConfig = ''
       <Directory "/var/www/html">
         AllowOverride All
       </Directory>
@@ -63,9 +64,13 @@
 
   # Enable Mysql
   services.mysql = {
-    enable = false;
+    enable = true;
     package = pkgs.mariadb;
   };
+
+  # Disable Apache, Mysql In Startup
+  systemd.services.httpd.wantedBy = lib.mkForce [];
+  systemd.services.mysql.wantedBy = lib.mkForce [];
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
@@ -88,7 +93,7 @@
     git
     ntfs3g
     dconf-editor
-    php84Packages.composer 
+    php84Packages.composer
   ];
 
   fonts.packages = with pkgs; [

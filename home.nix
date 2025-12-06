@@ -67,5 +67,6 @@
     php
     fastfetch
     postman
+    jetbrains.datagrip
   ];
 }
