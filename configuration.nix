@@ -1,7 +1,3 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
 { config, lib, pkgs, ... }:
 
 {
@@ -30,10 +26,6 @@
   # Set your time zone.
   time.timeZone = "Asia/Jakarta";
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
   # Enable the X11 windowing system.
   services.xserver = {
     enable = true;
@@ -49,6 +41,30 @@
   services.pipewire = {
     enable = true;
     pulse.enable = true;
+  };
+
+  # Enable Apache
+  services.httpd = {
+    enable = false;
+    adminAddr = "admin@localhost";
+    enablePHP = true;
+    virtualHosts = {
+      "localhost" = {
+        documentRoot = "/var/www/html";
+      };
+    };
+
+    extraConfig = '' 
+      <Directory "/var/www/html">
+        AllowOverride All
+      </Directory>
+    '';
+  };
+
+  # Enable Mysql
+  services.mysql = {
+    enable = false;
+    package = pkgs.mariadb;
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -72,6 +88,7 @@
     git
     ntfs3g
     dconf-editor
+    php84Packages.composer 
   ];
 
   fonts.packages = with pkgs; [

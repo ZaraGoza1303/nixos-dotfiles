@@ -67,6 +67,5 @@
     php
     fastfetch
     postman
-    php84Packages.composer
   ];
 }
