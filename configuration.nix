@@ -71,6 +71,7 @@
     wget
     git
     ntfs3g
+    dconf-editor
   ];
 
   fonts.packages = with pkgs; [

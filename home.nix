@@ -6,6 +6,24 @@
   home.stateVersion = "25.11";
 
   dconf.settings = {
+    "org/gnome/shell" = {
+      disable-user-extensions = false;
+
+      enabled-extensions = [
+        "dash2dock-lite@icedman.github.com"
+	"overviewbackground@github.com.orbitcorrection"
+      ];
+      
+      disabled-extensions = [];
+    };
+
+    "org/gnome/shell/extensions/dash2dock-lite" = {
+      animate-icons-unmute = true;
+      autohide-dash = true;
+      running-indicator-style = 2;
+    }; 
+
+
     "org/gnome/Console" = {
       use-system-font = false;
       custom-font = "JetBrainsMono Nerd Font 10";
@@ -42,10 +60,13 @@
   }; 
 
   home.packages = with pkgs; [
+    gnomeExtensions.dash2dock-lite
+    gnomeExtensions.overview-background
     vscode
     go
     php
     fastfetch
     postman
+    php84Packages.composer
   ];
 }
