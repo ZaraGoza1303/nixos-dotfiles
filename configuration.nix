@@ -68,6 +68,7 @@
     vim
     wget
     git
+    fastfetch
   ];
   
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
