@@ -22,11 +22,8 @@
 
   programs.vscode = {
     enable = true;
-    profiles = {
-      default = {
+    profiles.default = {
         userSettings = builtins.fromJSON(builtins.readFile ./vscode-settings/settings.json);
-	extension = builtins.fromJSON(builtins.readFile ./vscode-settings/extensions.json);
-      };
     };
   };
   
