@@ -20,6 +20,7 @@
   };
 
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.supportedFilesystems = ["ntfs"];
 
   networking.hostName = "nixos"; 
 
@@ -38,10 +39,10 @@
     enable = true;
     autoRepeatDelay = 200;
     autoRepeatInterval = 35;
-    displayManager.gdm.enable = true;
-    desktopManager.gnome.enable = true;
   };
-
+    
+  services.xserver.displayManager.gdm.enable = true;
+  services.xserver.desktopManager.gnome.enable = true;
 
   # Enable sound.
   services.pulseaudio.enable = false;
@@ -63,12 +64,17 @@
   };
 
   programs.firefox.enable = true; 
+  nixpkgs.config.allowUnfree = true;
  
   environment.systemPackages = with pkgs; [
-    vim
+    neovim
     wget
     git
-    fastfetch
+    ntfs3g
+  ];
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
   ];
   
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
