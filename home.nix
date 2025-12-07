@@ -12,6 +12,7 @@
       enabled-extensions = [
         "dash2dock-lite@icedman.github.com"
 	"overviewbackground@github.com.orbitcorrection"
+	"transparent-top-bar@ftpix.com"
       ];
       
       disabled-extensions = [];
@@ -22,6 +23,10 @@
       autohide-dash = true;
       running-indicator-style = 2;
     }; 
+
+    "com/ftpix/transparentbar" = {
+      transparency = 10;
+    };
 
 
     "org/gnome/Console" = {
@@ -62,6 +67,7 @@
   home.packages = with pkgs; [
     gnomeExtensions.dash2dock-lite
     gnomeExtensions.overview-background
+    gnomeExtensions.transparent-top-bar-adjustable-transparency
     vscode
     go
     php

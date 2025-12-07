@@ -92,7 +92,6 @@
     wget
     git
     ntfs3g
-    dconf-editor
     php84Packages.composer
   ];
 
