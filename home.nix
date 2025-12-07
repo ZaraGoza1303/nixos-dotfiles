@@ -11,8 +11,8 @@
 
       enabled-extensions = [
         "dash2dock-lite@icedman.github.com"
-	"overviewbackground@github.com.orbitcorrection"
-	"transparent-top-bar@ftpix.com"
+        "overviewbackground@github.com.orbitcorrection"
+        "transparent-top-bar@ftpix.com"
       ];
       
       disabled-extensions = [];
@@ -40,6 +40,35 @@
        enable-hot-corners = false;
        dynamic-workspaces = false;
        show-battery-percentage = true;
+    };
+
+    "org/gnome/desktop/screensaver" = {
+      lock-enabled = true;
+      idle-activation-enabled = true;
+    };
+
+    "org/gnome/settings-daemon/plugins/media-keys" = {
+      custom-keybindings = [
+        "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+        "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
+      ];
+      screensaver = ["<Super>l"];
+    };
+
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/" = {
+      binding="<Super>Return"
+      command="kgx"
+      name="Open Terminal"
+    };
+
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/" = {
+      binding="<Shift><Super>f"
+      command="firefox"
+      name="Open Firefox"
+    };
+
+    "org/gnome/desktop/session" = {
+      idle-delay = 1000; 
     };
   };
 

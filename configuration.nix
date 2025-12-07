@@ -1,24 +1,6 @@
 {config, lib, pkgs, inputs, ... }:
 
 let
-  walpaper = pkgs.runCommand "LockScreen.png" {} '' 
-    cp ${./sddm/LockScreen.png} $out
-  '';
-
-  sddm-theme = inputs.silentSDDM.packages.${pkgs.system}.default.override {
-    theme = "default";
-    extraBackgrounds = [ walpaper ];
-    theme-overrides = {
-      "LoginScreen" = {
-        background = "LockScreen.png";
-      };
-
-      "LockScreen" = {
-        background = "LockScreen.png";
-      }; 
-    };
-  };
-
   grub-theme = pkgs.stdenv.mkDerivation {
     pname = "nixos-grub";
     version = "1.0";
@@ -72,23 +54,10 @@ in
     autoRepeatDelay = 200;
     autoRepeatInterval = 35;
   };
- 
-  # Sddm Theme Light
-  qt.enable = true;
-    services.displayManager.sddm = {
-      package = pkgs.kdePackages.sddm; 
-      enable = true;
-      theme = sddm-theme.pname;
-      extraPackages = sddm-theme.propagatedBuildInputs;
-       settings = {
-         General = {
-           GreeterEnvironment = "QML2_IMPORT_PATH=${sddm-theme}/share/sddm/themes/${sddm-theme.pname}/components/,QT_IM_MODULE=qtvirtualkeyboard";
-           InputMethod = "qtvirtualkeyboard";
-        };
-     };
-  };
 
-  services.xserver.desktopManager.gnome.enable = true;
+  # Use Gnome
+  services.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = true;
 
   # Enable sound.
   services.pulseaudio.enable = false;
@@ -146,10 +115,10 @@ in
     git
     ntfs3g
     php84Packages.composer
-    sddm-theme
     feh
     nix-prefetch-git
     dos2unix
+    gdm-settings
   ];
 
   fonts.packages = with pkgs; [
