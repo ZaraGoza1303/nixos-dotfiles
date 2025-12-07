@@ -1,8 +1,8 @@
 {config, lib, pkgs, inputs, ... }:
 
 let
-  walpaper = pkgs.runCommand "63.png" {} '' 
-    cp ${./sddm/63.png} $out
+  walpaper = pkgs.runCommand "LockScreen.png" {} '' 
+    cp ${./sddm/LockScreen.png} $out
   '';
 
   sddm-theme = inputs.silentSDDM.packages.${pkgs.system}.default.override {
@@ -10,11 +10,11 @@ let
     extraBackgrounds = [ walpaper ];
     theme-overrides = {
       "LoginScreen" = {
-        background = "63.png";
+        background = "LockScreen.png";
       };
 
       "LockScreen" = {
-        background = "63.png";
+        background = "LockScreen.png";
       }; 
     };
   };
