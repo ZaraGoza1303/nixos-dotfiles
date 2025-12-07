@@ -55,16 +55,16 @@
       screensaver = ["<Super>l"];
     };
 
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/" = {
-      binding="<Super>Return";
-      command="kgx";
-      name="Open Terminal";
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
+      binding = "<Super>Return";
+      command = "kgx";
+      name = "Open Terminal";
     };
 
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/" = {
-      binding="<Shift><Super>f";
-      command="firefox";
-      name="Open Firefox";
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
+      binding = "<Shift><Super>f";
+      command = "firefox";
+      name = "Open Firefox";
     };
 
     "org/gnome/desktop/session" = {
