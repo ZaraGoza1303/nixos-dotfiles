@@ -149,6 +149,7 @@ in
     sddm-theme
     feh
     nix-prefetch-git
+    dos2unix
   ];
 
   fonts.packages = with pkgs; [

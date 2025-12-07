@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+echo "Ingin push semua file/folder? (y/n)"
+read PUSH_CONDITION
+
+if [[ "$PUSH_CONDITION" == "y" || "$PUSH_CONDITION" == "Y" ]];then
+    git add .
+elif 
+    [[ "$PUSH_CONDITION" == "n" || "$PUSH_CONDITION" == "N" ]];then
+    echo "Masukan File/Folder nya..."
+    read -e TARGET_PATH
+
+    if [[ ! -e "$TARGET_PATH" ]];then
+        echo "Error: path tidak valid."
+        exit 1
+    else
+        git add "$TARGET_PATH"
+        echo "Berhasil menambahkan: $TARGET_PATH"
+    fi
+else
+    echo "Input tidak valid, Pilih (y/n)"
+    exit 1
+fi
+
+read -p "Masukan Commit Message: " COMMIT
+
+if [[ -z "$COMMIT" ]];then
+    echo "Commit tidak boleh kosong"
+    exit 1
+fi
+
+git commit -m "$COMMIT"
+echo "Berhasil Commit: $COMMIT"
+
+git push origin main > /dev/null 2>&1 &
+PID=$!
+while kill -0 $PID > /dev/null;do
+    echo -n "."
+    sleep 0.2
+done
+
+if [[ $? -eq 0 ]];then
+    echo "Berhasil Push File/Folder Ke Repository!"
+    exit 0
+fi
+
