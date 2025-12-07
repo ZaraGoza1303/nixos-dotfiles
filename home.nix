@@ -58,6 +58,21 @@
     };
   };
 
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    extraLuaConfig = ''
+    -- Setting Indentasi 
+    vim.opt.tabstop = 2
+    vim.opt.shiftwidth = 2
+    vim.opt.expandtab = true
+
+    -- Keymap biar geser kanan/kiri seleksinya gak hilang
+    vim.keymap.set("v", ">", ">gv")
+    vim.keymap.set("v", "<", "<gv")
+  '';
+  };
+
   programs.git = {
     enable = true;
     userName = "ZaraGoza1303";

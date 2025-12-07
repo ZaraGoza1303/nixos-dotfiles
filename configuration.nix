@@ -1,5 +1,19 @@
-{ config, lib, pkgs, ... }:
+{config, lib, pkgs, inputs, ... }:
 
+let
+  sddm-theme = inputs.silentSDDM.packages.${pkgs.system}.default.override {
+    theme = "default";
+    theme-overrides = {
+      "LoginScreen" = {
+        background = "${./lockscreen-walpaper/63.png}";
+      };
+
+      "LockScreen" = {
+        background = "${./lockscreen-walpaper/63.png}";
+      }; 
+    };
+  };
+in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -14,6 +28,7 @@
     device = "nodev";
     useOSProber = true;
   };
+
 
   boot.loader.efi.canTouchEfiVariables = true;
   boot.supportedFilesystems = ["ntfs"];
@@ -33,8 +48,21 @@
     autoRepeatDelay = 200;
     autoRepeatInterval = 35;
   };
-    
-  services.xserver.displayManager.gdm.enable = true;
+  
+  qt.enable = true;
+    services.displayManager.sddm = {
+      package = pkgs.kdePackages.sddm; 
+      enable = true;
+      theme = sddm-theme.pname;
+      extraPackages = sddm-theme.propagatedBuildInputs;
+       settings = {
+         General = {
+           GreeterEnvironment = "QML2_IMPORT_PATH=${sddm-theme}/share/sddm/themes/${sddm-theme.pname}/components/,QT_IM_MODULE=qtvirtualkeyboard";
+           InputMethod = "qtvirtualkeyboard";
+        };
+     };
+  };
+
   services.xserver.desktopManager.gnome.enable = true;
 
   # Enable sound.
@@ -93,6 +121,8 @@
     git
     ntfs3g
     php84Packages.composer
+    sddm-theme
+    feh
   ];
 
   fonts.packages = with pkgs; [
