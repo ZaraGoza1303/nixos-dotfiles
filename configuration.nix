@@ -1,18 +1,41 @@
 {config, lib, pkgs, inputs, ... }:
 
 let
+  walpaper = pkgs.runCommand "63.png" {} '' 
+    cp ${./sddm/63.png} $out
+  '';
+
   sddm-theme = inputs.silentSDDM.packages.${pkgs.system}.default.override {
     theme = "default";
+    extraBackgrounds = [ walpaper ];
     theme-overrides = {
       "LoginScreen" = {
-        background = "${./lockscreen-walpaper/63.png}";
+        background = "${walpaper}";
       };
 
       "LockScreen" = {
-        background = "${./lockscreen-walpaper/63.png}";
+        background = "${walpaper}";
       }; 
     };
   };
+
+  grub-theme = pkgs.stdenv.mkDerivation {
+    pname = "nixos-grub";
+    version = "1.0";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "Coopydood";
+      repo = "HyperFluent-GRUB-Theme";
+      rev = "50a69ef1c020d1e4e69a683f6f8cf79161fb1a92";
+      hash = "sha256-l6oZqo6ATv9DWUKAe3fgx3c12SOX0qaqfwd3ppcdUZk=";
+    };
+
+    installPhase = ''
+        mkdir -p $out
+        cp -r * $out/ 
+      '';
+    };
+
 in
 {
   imports =
@@ -27,6 +50,7 @@ in
     efiSupport = true;
     device = "nodev";
     useOSProber = true;
+    theme = "${grub-theme}/nixos";
   };
 
 
@@ -48,7 +72,8 @@ in
     autoRepeatDelay = 200;
     autoRepeatInterval = 35;
   };
-  
+ 
+  # Sddm Theme Light
   qt.enable = true;
     services.displayManager.sddm = {
       package = pkgs.kdePackages.sddm; 
