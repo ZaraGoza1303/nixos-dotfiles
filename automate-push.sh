@@ -32,7 +32,7 @@ fi
 git commit -m "$COMMIT" > /dev/null 2>&1
 echo "Berhasil Commit: $COMMIT"
 
-echo -n "Sedang Melakukan Push Ke Repository"
+echo -n "Sedang Melakukan Push Ke Repository "
 git push origin main > /dev/null 2>&1 &
 PID=$!
 
@@ -42,7 +42,7 @@ while kill -0 $PID 2> /dev/null;do
 done
 
 wait $PID
-EXIT_STATUS = $?
+EXIT_STATUS=$?
 
 if [[ $EXIT_STATUS -eq 0 ]];then
     echo "Berhasil Push File/Folder Ke Repository!"
