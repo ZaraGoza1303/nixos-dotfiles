@@ -2,12 +2,13 @@
 
 echo "Ingin push semua file/folder? (y/n)"
 read PUSH_CONDITION
+echo ""
 
 if [[ "$PUSH_CONDITION" == "y" || "$PUSH_CONDITION" == "Y" ]];then
     git add .
 elif 
     [[ "$PUSH_CONDITION" == "n" || "$PUSH_CONDITION" == "N" ]];then
-    echo "Masukan File/Folder nya..."
+    echo "Masukan File/Folder nya:"
     read -e TARGET_PATH
 
     if [[ ! -e "$TARGET_PATH" ]];then
@@ -16,6 +17,7 @@ elif
     else
         git add "$TARGET_PATH"
         echo "Berhasil menambahkan: $TARGET_PATH"
+        echo ""
     fi
 else
     echo "Input tidak valid, Pilih (y/n)"
@@ -31,6 +33,7 @@ fi
 
 git commit -m "$COMMIT" > /dev/null 2>&1
 echo "Berhasil Commit: $COMMIT"
+echo ""
 
 echo -n "Sedang Melakukan Push Ke Repository "
 git push origin main > /dev/null 2>&1 &
