@@ -10,11 +10,11 @@ let
     extraBackgrounds = [ walpaper ];
     theme-overrides = {
       "LoginScreen" = {
-        background = "${walpaper}";
+        background = "63.png";
       };
 
       "LockScreen" = {
-        background = "${walpaper}";
+        background = "63.png";
       }; 
     };
   };
@@ -148,6 +148,7 @@ in
     php84Packages.composer
     sddm-theme
     feh
+    nix-prefetch-git
   ];
 
   fonts.packages = with pkgs; [
