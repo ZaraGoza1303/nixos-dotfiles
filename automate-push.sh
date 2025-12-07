@@ -45,6 +45,7 @@ wait $PID
 EXIT_STATUS=$?
 
 if [[ $EXIT_STATUS -eq 0 ]];then
+    echo ""
     echo "Berhasil Push File/Folder Ke Repository!"
     exit 0
 else 
