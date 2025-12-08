@@ -13,6 +13,8 @@
         "dash2dock-lite@icedman.github.com"
         "overviewbackground@github.com.orbitcorrection"
         "transparent-top-bar@ftpix.com"
+        "CoverflowAltTab@palatis.blogspot.com"
+        "compiz-alike-magic-lamp-effect@hermes83.github.com"
       ];
       
       disabled-extensions = [];
@@ -28,6 +30,9 @@
       transparency = 10;
     };
 
+    "org/gnome/shell/extensions/ncom/github/hermes83/compiz-alike-magic-lamp-effect" = {
+      duration = 248.0;
+    };
 
     "org/gnome/Console" = {
       use-system-font = false;
@@ -49,6 +54,16 @@
 
     "org/gnome/settings-daemon/plugins/media-keys" = {
       screensaver = ["<Super>l"];
+      maximize=["<Alt>Return"];
+      move-to-workspace-1=["<Shift><Super>1"];
+      move-to-workspace-2=["<Shift><Super>2"];
+      move-to-workspace-3=["<Shift><Super>3"];
+      move-to-workspace-4=["<Shift><Super>4"];
+      switch-to-workspace-1=["<Super>1"];
+      switch-to-workspace-2=["<Super>2"];
+      switch-to-workspace-3=["<Super>3"];
+      switch-to-workspace-4=["<Super>4"];
+      toggle-fullscreen=["F11"];
 
       custom-keybindings = [
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
@@ -72,6 +87,7 @@
     "org/gnome/desktop/session" = {
       idle-delay = 1000; 
     };
+
   };
 
   programs.vscode = {
