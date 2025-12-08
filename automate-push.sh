@@ -1,58 +1,66 @@
 #!/usr/bin/env bash
 
-echo "Ingin push semua file/folder? (y/n)"
-read PUSH_CONDITION
-echo ""
+echo "Yakin ingin push? (y/n)"
+read OK_STATE
 
-if [[ "$PUSH_CONDITION" == "y" || "$PUSH_CONDITION" == "Y" ]];then
-    git add .
-elif 
-    [[ "$PUSH_CONDITION" == "n" || "$PUSH_CONDITION" == "N" ]];then
-    echo "Masukan File/Folder nya:"
-    read -e TARGET_PATH
-
-    if [[ ! -e "$TARGET_PATH" ]];then
-        echo "Error: path tidak valid."
-        exit 1
-    else
-        git add "$TARGET_PATH"
-        echo "Berhasil menambahkan: $TARGET_PATH"
-        echo ""
-    fi
-else
-    echo "Input tidak valid, Pilih (y/n)"
-    exit 1
-fi
-
-read -p "Masukan Commit Message: " COMMIT
-
-if [[ -z "$COMMIT" ]];then
-    echo "Commit tidak boleh kosong"
-    exit 1
-fi
-
-git commit -m "$COMMIT" > /dev/null 2>&1
-echo "Berhasil Commit: $COMMIT"
-echo ""
-
-echo -n "Sedang Melakukan Push Ke Repository "
-git push origin main > /dev/null 2>&1 &
-PID=$!
-
-while kill -0 $PID 2> /dev/null;do
-    echo -n "."
-    sleep 0.2
-done
-
-wait $PID
-EXIT_STATUS=$?
-
-if [[ $EXIT_STATUS -eq 0 ]];then
+if [[ "$OK_STATE" == "y" || "$OK_STATE" == "Y" ]];then
     echo ""
-    echo "Berhasil Push File/Folder Ke Repository!"
-    exit 0
-else 
-    echo "Gagal Push, Periksa Koneksi Internet."
+    echo "Ingin push semua file/folder? (y/n)"
+    read PUSH_CONDITION
+    echo ""
+
+    if [[ "$PUSH_CONDITION" == "y" || "$PUSH_CONDITION" == "Y" ]];then
+        git add .
+    elif 
+        [[ "$PUSH_CONDITION" == "n" || "$PUSH_CONDITION" == "N" ]];then
+        echo "Masukan File/Folder nya:"
+        read -e TARGET_PATH
+
+        if [[ ! -e "$TARGET_PATH" ]];then
+            echo "Error: path tidak valid."
+            exit 1
+        else
+            git add "$TARGET_PATH"
+            echo "Berhasil menambahkan: $TARGET_PATH"
+            echo ""
+        fi
+    else
+        echo "Input tidak valid, Pilih (y/n)"
+        exit 1
+    fi
+
+    read -p "Masukan Commit Message: " COMMIT
+
+    if [[ -z "$COMMIT" ]];then
+        echo "Commit tidak boleh kosong"
+        exit 1
+    fi
+
+    git commit -m "$COMMIT" > /dev/null 2>&1
+    echo "Berhasil Commit: $COMMIT"
+    echo ""
+
+    echo -n "Sedang Melakukan Push Ke Repository "
+    git push origin main > /dev/null 2>&1 &
+    PID=$!
+
+    while kill -0 $PID 2> /dev/null;do
+        echo -n "."
+        sleep 0.2
+    done
+
+    wait $PID
+    EXIT_STATUS=$?
+
+    if [[ $EXIT_STATUS -eq 0 ]];then
+        echo ""
+        echo "Berhasil Push File/Folder Ke Repository!"
+        exit 0
+    else 
+        echo "Gagal Push, Periksa Koneksi Internet."
+        exit 1
+    fi
+
+else
     exit 1
 fi
-
