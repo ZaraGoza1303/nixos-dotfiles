@@ -62,5 +62,6 @@ if [[ "$OK_STATE" == "y" || "$OK_STATE" == "Y" ]];then
     fi
 
 else
+    echo "Bye"
     exit 1
 fi

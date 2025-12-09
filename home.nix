@@ -100,7 +100,7 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      rebuild =  "sudo nixos-rebuild switch";
+      nigger =  "sudo nixos-rebuild switch --flake .";
       neofetch = "fastfetch";
     };
   };
