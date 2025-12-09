@@ -56,7 +56,8 @@ if [[ "$OK_STATE" == "y" || "$OK_STATE" == "Y" ]];then
         echo ""
         echo "Berhasil Push File/Folder Ke Repository!"
         exit 0
-    else 
+    else
+        echo ""
         echo "Gagal Push, Periksa Koneksi Internet."
         exit 1
     fi
