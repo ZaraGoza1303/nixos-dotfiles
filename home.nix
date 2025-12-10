@@ -12,8 +12,6 @@
       enabled-extensions = [
         "dash2dock-lite@icedman.github.com"
         "overviewbackground@github.com.orbitcorrection"
-        "transparent-top-bar@ftpix.com"
-        "CoverflowAltTab@palatis.blogspot.com"
         "compiz-alike-magic-lamp-effect@hermes83.github.com"
       ];
       
@@ -136,5 +134,6 @@
     fastfetch
     postman
     jetbrains.datagrip
+    libreoffice-qt-fresh
   ];
 }
