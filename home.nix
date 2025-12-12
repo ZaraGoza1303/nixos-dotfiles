@@ -98,8 +98,8 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      nigger =  "sudo nixos-rebuild switch --flake .";
-      neofetch = "fastfetch";
+      rebuild =  "sudo nixos-rebuild switch --flake .";
+      nigger = "fastfetch";
     };
   };
 
@@ -135,5 +135,6 @@
     postman
     jetbrains.datagrip
     libreoffice-qt-fresh
+    htop
   ];
 }

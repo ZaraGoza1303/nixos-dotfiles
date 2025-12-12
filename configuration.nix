@@ -90,9 +90,20 @@ in
     package = pkgs.mariadb;
   };
 
+  # Enable PostgreSQL
+  services.postgresql = {
+    enable = true;
+    ensureDatabases = [ "mydatabase" ];
+    authentication = pkgs.lib.mkOverride 10 ''
+      #type database  DBuser  auth-method
+      local all       all     trust
+    '';
+  };
+
   # Disable Apache, Mysql In Startup
   systemd.services.httpd.wantedBy = lib.mkForce [];
   systemd.services.mysql.wantedBy = lib.mkForce [];
+  systemd.services.postgresql.wantedBy = lib.mkForce [];
 
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
@@ -119,6 +130,7 @@ in
     nix-prefetch-git
     dos2unix
     gdm-settings
+    gcc
   ];
 
   fonts.packages = with pkgs; [
