@@ -136,5 +136,6 @@
     jetbrains.datagrip
     libreoffice-qt-fresh
     htop
+    jetbrains.goland
   ];
 }
