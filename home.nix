@@ -137,5 +137,6 @@
     libreoffice-qt-fresh
     htop
     jetbrains.goland
+    ngrok
   ];
 }
