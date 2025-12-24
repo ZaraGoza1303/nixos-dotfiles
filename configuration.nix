@@ -43,6 +43,7 @@ in
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
+  #networking.nameservers = ["0.0.0.0" "1.1.1.1"];
   networking.firewall.allowedTCPPorts = [80 443];
 
   # Set your time zone.
@@ -107,13 +108,17 @@ in
   systemd.services.mysql.wantedBy = lib.mkForce [];
   systemd.services.postgresql.wantedBy = lib.mkForce [];
 
+  virtualisation.docker = {
+  enable = true;
+  };
+
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.farhan = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "docker" ];
     packages = with pkgs; [
       tree
     ];

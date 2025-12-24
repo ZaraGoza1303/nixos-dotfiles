@@ -138,5 +138,6 @@
     htop
     jetbrains.goland
     ngrok
+    docker
   ];
 }
