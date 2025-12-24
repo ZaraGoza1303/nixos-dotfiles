@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
-echo "Yakin ingin push? (y/n)"
+echo "Yakin ingin push? (Y/n)"
 read OK_STATE
 
 if [[ "$OK_STATE" == "y" || "$OK_STATE" == "Y" ]];then
     echo ""
-    echo "Ingin push semua file/folder? (y/n)"
+    echo "Ingin push semua file/folder? (Y/n)"
     read PUSH_CONDITION
     echo ""
 
