@@ -139,5 +139,6 @@
     jetbrains.goland
     ngrok
     docker
+    redis
   ];
 }
